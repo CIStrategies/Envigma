@@ -50,9 +50,15 @@
                         <Button Style="{StaticResource IconButton}" Width="34" Height="34" Content="&#xE72C;"
                                 Click="NewPassphrase_Click" ToolTip="Make a new passphrase"
                                 AutomationProperties.Name="Make a new passphrase" />
-                        <Button Style="{StaticResource IconButton}" Width="34" Height="34" Content="&#xE8C8;"
+                        <Button Style="{StaticResource IconButton}" Width="34" Height="34"
                                 Click="CopyPassphrase_Click" ToolTip="Copy the passphrase (kept out of the clipboard history)"
-                                AutomationProperties.Name="Copy the passphrase" />
+                                AutomationProperties.Name="Copy the passphrase">
+                            <Grid>
+                                <TextBlock x:Name="CopyIdle" Text="&#xE8C8;" />
+                                <TextBlock x:Name="CopyDone" Text="&#xE73E;" Opacity="0"
+                                           Foreground="{StaticResource SuccessBrush}" />
+                            </Grid>
+                        </Button>
                     </StackPanel>
                 </Grid>
                 <TextBlock x:Name="PassphraseHint" FontSize="12" Margin="2,6,0,0" TextWrapping="Wrap"

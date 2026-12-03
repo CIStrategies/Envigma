@@ -275,9 +275,15 @@
                                                         </Style>
                                                     </Button.Style>
                                                 </Button>
-                                                <Button Style="{StaticResource IconButton}" Content="&#xE8C8;" Click="Copy_Click"
+                                                <Button Style="{StaticResource IconButton}" Click="Copy_Click"
                                                         AutomationProperties.Name="Copy the value"
-                                                        ToolTip="Copy: kept out of the clipboard history, taken off the clipboard after 30 seconds" />
+                                                        ToolTip="Copy: kept out of the clipboard history, taken off the clipboard after 30 seconds">
+                                                    <Grid>
+                                                        <TextBlock x:Name="CopyIdle" Text="&#xE8C8;" />
+                                                        <TextBlock x:Name="CopyDone" Text="&#xE73E;" Opacity="0"
+                                                                   Foreground="{StaticResource SuccessBrush}" />
+                                                    </Grid>
+                                                </Button>
                                             </StackPanel>
                                         </Grid>
                                     </Border>

@@ -2,8 +2,8 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using Envigma.Core;
+using Envigma.Wpf.Controls;
 using Envigma.Wpf.Services;
 using Envigma.Wpf.ViewModels;
 using Envigma.Wpf.Views;
@@ -69,15 +69,19 @@ public partial class MainWindow : Window
 
     private void ToggleValue_Click(object sender, RoutedEventArgs e) => Run(_viewModel.ToggleValue);
 
-    private void Copy_Click(object sender, RoutedEventArgs e) => Run(_viewModel.CopyValue);
+    private void Copy_Click(object sender, RoutedEventArgs e) => Run(() =>
+    {
+        // The copy icon turns into a green check for a moment.
+        if (_viewModel.CopyValue())
+            Feedback.Play(CopyIdle, CopyDone, holdSeconds: 1.5);
+    });
 
     private void ClearClipboard_Click(object sender, RoutedEventArgs e)
         => Run(() => ShowClearedFeedback(_viewModel.ClearClipboard()));
 
     /// <summary>
     /// The button answers on the spot: "Cleared" with a check (or "Clipboard only" with a warning when Windows
-    /// kept the history) for two seconds, then fades back. The label goes at once, the answer fades in quickly:
-    /// a quiet change, no movement. Clicking again restarts it.
+    /// kept the history) for two seconds, then fades back.
     /// </summary>
     private void ShowClearedFeedback(bool historyCleared)
     {
@@ -86,19 +90,7 @@ public partial class MainWindow : Window
         ClearDoneIcon.Foreground = brush;
         ClearDoneText.Foreground = brush;
         ClearDoneText.Text = historyCleared ? "Cleared" : "Clipboard only";
-
-        ClearIdle.BeginAnimation(OpacityProperty, Steps((0, 0), (1.9, 0), (2.3, 1)));
-        ClearDone.BeginAnimation(OpacityProperty, Steps((0, 0), (0.15, 1), (1.9, 1), (2.2, 0)));
-    }
-
-    /// <summary>An opacity timeline: jumps to the first value, then moves in straight lines to the others.</summary>
-    private static DoubleAnimationUsingKeyFrames Steps(params (double Seconds, double Opacity)[] steps)
-    {
-        var animation = new DoubleAnimationUsingKeyFrames();
-        animation.KeyFrames.Add(new DiscreteDoubleKeyFrame(steps[0].Opacity, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(steps[0].Seconds))));
-        foreach (var (seconds, opacity) in steps.Skip(1))
-            animation.KeyFrames.Add(new LinearDoubleKeyFrame(opacity, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(seconds))));
-        return animation;
+        Feedback.Play(ClearIdle, ClearDone);
     }
 
     private void Notes_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) => _viewModel.SavePendingDetails();

@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using Envigma.Core;
+using Envigma.Wpf.Controls;
 using Envigma.Wpf.Services;
 using Microsoft.Win32;
 
@@ -37,6 +38,7 @@ public partial class ExportWindow : Window
         try
         {
             _clipboard.CopySecret(PassphraseBox.Text.Trim());
+            Feedback.Play(CopyIdle, CopyDone, holdSeconds: 1.5);
         }
         catch (Exception ex)
         {

@@ -231,15 +231,17 @@ public sealed class MainViewModel : ObservableObject
         NotifyValue();
     }
 
-    public void CopyValue()
+    /// <summary>Copies the selected value; false when it no longer exists.</summary>
+    public bool CopyValue()
     {
         if (ReadSelectedValue() is not { } value)
-            return;
+            return false;
 
         Clipboard.CopySecret(value);
         SetStatus(
             $"Copied {Selected!.Name}. It stays out of the clipboard history and comes off the clipboard in {ClipboardGuard.ClearAfter.TotalSeconds:0} seconds or when Envigma closes.",
             StatusKind.Success);
+        return true;
     }
 
     /// <summary>Clears the clipboard and its history; false when Windows kept the history.</summary>
