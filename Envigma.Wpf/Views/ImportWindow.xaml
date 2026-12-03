@@ -1,0 +1,102 @@
+<Window x:Class="Envigma.Wpf.Views.ImportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Envigma.Wpf.Controls"
+        Title="Envigma" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        Icon="../Assets/app.ico"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        WindowStyle="None"
+        Background="{StaticResource WindowBgBrush}"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="46" ResizeBorderThickness="0"
+                      GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <StackPanel>
+            <controls:TitleBar Title="Import" IsDialog="True" />
+
+            <StackPanel Margin="28,22,28,24">
+                <TextBlock Text="Import from a colleague" Style="{StaticResource TitleText}" FontSize="20" />
+                <TextBlock Style="{StaticResource SubtitleText}" Margin="0,6,0,0"
+                           Text="Open an Envigma export with the passphrase the sender gave you. Nothing changes until you choose Import." />
+
+                <TextBlock Text="FILE" Style="{StaticResource LabelText}" Margin="0,20,0,6" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="FileBox" Style="{StaticResource ModernTextBox}" IsReadOnly="True" FontSize="13"
+                             AutomationProperties.Name="Export file" />
+                    <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Margin="10,0,0,0"
+                            Content="Choose…" Click="Choose_Click" />
+                </Grid>
+
+                <TextBlock Text="PASSPHRASE" Style="{StaticResource LabelText}" Margin="0,16,0,6" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="PassphraseBox" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="16"
+                             TextChanged="Passphrase_Changed" AutomationProperties.Name="Passphrase" />
+                    <Button x:Name="OpenButton" Grid.Column="1" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0"
+                            Content="Open" IsDefault="True" IsEnabled="False" Click="Open_Click" />
+                </Grid>
+
+                <TextBlock x:Name="ErrorText" Margin="0,14,0,0" TextWrapping="Wrap" FontSize="12"
+                           Foreground="{StaticResource ErrorBrush}" Visibility="Collapsed" />
+
+                <!-- What the file holds -->
+                <StackPanel x:Name="ResultPanel" Visibility="Collapsed" Margin="0,20,0,0">
+                    <TextBlock x:Name="FromText" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                    <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                        <ItemsControl x:Name="Rows">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="10" Padding="14,10" Margin="0,0,0,6"
+                                            Background="{StaticResource SurfaceBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox Style="{StaticResource ModernCheckBox}" VerticalAlignment="Top" Margin="0,1,12,0"
+                                                      IsChecked="{Binding IsChosen}" IsEnabled="{Binding CanChoose}"
+                                                      Click="Row_Click" AutomationProperties.Name="{Binding Name}" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{Binding Name}" FontFamily="Consolas" FontSize="13"
+                                                           Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding UsedIn}" FontSize="12" Margin="0,3,0,0" TextWrapping="Wrap"
+                                                           Foreground="#B8C2D6"
+                                                           Visibility="{Binding HasUsedIn, Converter={StaticResource BoolToVis}}" />
+                                                <TextBlock Text="{Binding StateText}" FontSize="12" Margin="0,3,0,0" TextWrapping="Wrap"
+                                                           Foreground="{Binding StateBrush}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                    <Button Style="{StaticResource SecondaryButton}" Content="Cancel" IsCancel="True" />
+                    <Button x:Name="ImportButton" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0"
+                            Content="Import" IsEnabled="False" Click="Import_Click" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
