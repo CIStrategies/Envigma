@@ -29,8 +29,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Embed the icon as a WPF resource too, so the windows can use it (Window.Icon). -->
+    <!-- Embed the icon as a WPF resource too, so the windows can use it (Window.Icon);
+         logo-64.png is the mark in the title bar, logo-256.png the one in the empty details pane
+         (and the README). Tools/MakeIcon.py draws all of them. -->
     <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo-64.png" />
+    <Resource Include="Assets\logo-256.png" />
   </ItemGroup>
 
   <ItemGroup>

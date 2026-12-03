@@ -205,8 +205,8 @@
                     <Grid>
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                                     Visibility="{Binding HasSelection, Converter={StaticResource InverseBoolToVis}}">
-                            <TextBlock Text="&#xE8D7;" FontFamily="{StaticResource IconFont}" FontSize="34"
-                                       Foreground="{StaticResource BorderBrush}" HorizontalAlignment="Center" />
+                            <Image Source="/Envigma;component/Assets/logo-256.png" Width="72" Height="72"
+                                   RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" />
                             <TextBlock Text="Pick a variable on the left, or add one." Style="{StaticResource SubtitleText}"
                                        Margin="0,14,0,0" HorizontalAlignment="Center" />
                         </StackPanel>

@@ -1,3 +1,5 @@
+<img src="Envigma.Wpf/Assets/logo-256.png" alt="Envigma's icon: an Enigma cipher rotor with an E at its hub" width="96">
+
 # Envigma
 
 *env* + *Enigma*: your environment variables, kept a mystery, and encrypted when they travel.
