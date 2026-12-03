@@ -1,0 +1,83 @@
+<Window x:Class="EnvKeeper.Wpf.Views.ExportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EnvKeeper.Wpf.Controls"
+        Title="EnvKeeper" Width="580" SizeToContent="Height" ResizeMode="NoResize"
+        Icon="../Assets/app.ico"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        WindowStyle="None"
+        Background="{StaticResource WindowBgBrush}"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="46" ResizeBorderThickness="0"
+                      GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <StackPanel>
+            <controls:TitleBar Title="Export" IsDialog="True" />
+
+            <StackPanel Margin="28,22,28,24">
+                <TextBlock Text="Export for a colleague" Style="{StaticResource TitleText}" FontSize="20" />
+                <TextBlock Style="{StaticResource SubtitleText}" Margin="0,6,0,0"
+                           Text="EnvKeeper encrypts the chosen variables, with their notes, using a passphrase. Your colleague imports the file in EnvKeeper with the same passphrase." />
+
+                <TextBlock Text="VARIABLES" Style="{StaticResource LabelText}" Margin="0,20,0,6" />
+                <Border CornerRadius="10" Padding="14,10" Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                    <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="VariableChoices">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Style="{StaticResource ModernCheckBox}" Margin="0,4"
+                                              IsChecked="{Binding IsChosen}" Click="Choice_Click">
+                                        <TextBlock Text="{Binding Name}" FontFamily="Consolas" />
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+
+                <TextBlock Text="PASSPHRASE" Style="{StaticResource LabelText}" Margin="0,18,0,6" />
+                <Grid>
+                    <TextBox x:Name="PassphraseBox" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="16"
+                             Padding="12,0,84,0" TextChanged="Passphrase_Changed" AutomationProperties.Name="Passphrase" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,3,0">
+                        <Button Style="{StaticResource IconButton}" Width="34" Height="34" Content="&#xE72C;"
+                                Click="NewPassphrase_Click" ToolTip="Make a new passphrase"
+                                AutomationProperties.Name="Make a new passphrase" />
+                        <Button Style="{StaticResource IconButton}" Width="34" Height="34" Content="&#xE8C8;"
+                                Click="CopyPassphrase_Click" ToolTip="Copy the passphrase (kept out of the clipboard history)"
+                                AutomationProperties.Name="Copy the passphrase" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="PassphraseHint" FontSize="12" Margin="2,6,0,0" TextWrapping="Wrap"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Text="Easy to read out. Case, spaces and dashes don't matter when your colleague types it." />
+
+                <Border Margin="0,16,0,0" CornerRadius="8" Background="#1F3B82F6" Padding="12,9"
+                        BorderBrush="{StaticResource AccentBrush}" BorderThickness="1">
+                    <DockPanel>
+                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource IconFont}" FontSize="13"
+                                   Foreground="{StaticResource AccentBrush}" Margin="0,1,10,0" VerticalAlignment="Top" />
+                        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}"
+                                   Text="Send the file and the passphrase different ways: the file by mail, the passphrase by phone or another messenger. Anyone who gets both can read the values." />
+                    </DockPanel>
+                </Border>
+
+                <TextBlock x:Name="ErrorText" Margin="0,14,0,0" TextWrapping="Wrap" FontSize="12"
+                           Foreground="{StaticResource ErrorBrush}" Visibility="Collapsed" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                    <Button Style="{StaticResource SecondaryButton}" Content="Cancel" IsCancel="True" />
+                    <Button x:Name="SaveButton" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0"
+                            Content="Save file…" IsDefault="True" Click="Save_Click" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
