@@ -242,13 +242,15 @@ public sealed class MainViewModel : ObservableObject
             StatusKind.Success);
     }
 
-    public void ClearClipboard()
+    /// <summary>Clears the clipboard and its history; false when Windows kept the history.</summary>
+    public bool ClearClipboard()
     {
         var historyCleared = Clipboard.ClearAll();
         SetStatus(historyCleared
                 ? "Cleared the clipboard and the clipboard history (pinned items stay: Windows keeps those)."
                 : "Cleared the clipboard. Windows didn't clear the clipboard history; clear it in Win+V.",
             historyCleared ? StatusKind.Success : StatusKind.Warning);
+        return historyCleared;
     }
 
     /// <summary>Reads the selected variable's value now, from Windows; null (with a message) when it's gone.</summary>

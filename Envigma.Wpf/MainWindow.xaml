@@ -57,12 +57,22 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{StaticResource SecondaryButton}" Click="ClearClipboard_Click"
+                    <Button x:Name="ClearClipboardButton" Style="{StaticResource SecondaryButton}" Click="ClearClipboard_Click"
                             ToolTip="Empties the clipboard and Windows' clipboard history (Win+V). Pinned items stay.">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE75C;" Style="{StaticResource ButtonIcon}" />
-                            <TextBlock Text="Clear clipboard" VerticalAlignment="Center" />
-                        </StackPanel>
+                        <!-- Both states share one cell, so the button keeps its width when it says "Cleared". -->
+                        <Grid>
+                            <StackPanel x:Name="ClearIdle" Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="&#xE75C;" Style="{StaticResource ButtonIcon}" />
+                                <TextBlock Text="Clear clipboard" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel x:Name="ClearDone" Orientation="Horizontal" HorizontalAlignment="Center" Opacity="0"
+                                        IsHitTestVisible="False">
+                                <TextBlock x:Name="ClearDoneIcon" Text="&#xE73E;" Style="{StaticResource ButtonIcon}"
+                                           Foreground="{StaticResource SuccessBrush}" />
+                                <TextBlock x:Name="ClearDoneText" Text="Cleared" VerticalAlignment="Center"
+                                           Foreground="{StaticResource SuccessBrush}" />
+                            </StackPanel>
+                        </Grid>
                     </Button>
                     <Button Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Click="Import_Click"
                             ToolTip="Open an export file a colleague sent you (you can also drop it on this window)">
