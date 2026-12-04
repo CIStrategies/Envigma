@@ -164,6 +164,28 @@ public partial class MainWindow : Window
         }
     }
 
+    private void CopyOrRename_Click(object sender, RoutedEventArgs e)
+    {
+        if (_viewModel.Selected is not { IsSet: true } selected)
+            return;
+
+        _viewModel.SavePendingDetails();
+        _viewModel.HideValue();
+        var window = new CopyWindow(_viewModel.Manager, selected) { Owner = this };
+        if (window.ShowDialog() != true || window.NewName is not { } newName)
+            return;
+
+        Run(() =>
+        {
+            _viewModel.SearchText = "";
+            _viewModel.Refresh(newName);
+            _viewModel.SetStatus(window.Renamed
+                    ? $"Renamed {selected.Name} to {newName}. Programs you start from now on see only {newName}; open ones keep {selected.Name} until restarted."
+                    : $"Copied {selected.Name} to {newName}. {MainViewModel.AfterChangeHint}",
+                StatusKind.Success);
+        });
+    }
+
     private void Forget_Click(object sender, RoutedEventArgs e)
     {
         if (_viewModel.Selected is not { } selected)

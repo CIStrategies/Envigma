@@ -9,6 +9,8 @@ such as the deploy tokens that scripts and Claude Code read. You can:
 
 - see which variables you have, and check whether a name exists (type it in the search box);
 - add a variable, give it a value (typed, pasted or **generated**), change it, delete it;
+- **copy** a variable to a new name with the same value and notes (say, a second test setup), or
+  **rename** it: the copy is written first, then the old one is deleted;
 - show a value for 15 seconds, or **copy** it without it landing in the clipboard history;
 - note **where each value is used** (projects, installations, servers) and add notes;
 - **export** variables to an encrypted file for a colleague, who **imports** it with Envigma;

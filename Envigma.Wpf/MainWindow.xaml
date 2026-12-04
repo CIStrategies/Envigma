@@ -306,27 +306,37 @@
                                         </DockPanel>
                                     </Border>
 
-                                    <DockPanel Margin="0,14,0,0">
-                                        <Button DockPanel.Dock="Right" Style="{StaticResource DangerButton}" Click="Delete_Click">
+                                    <!-- The buttons wrap onto a second line when the window is narrow. -->
+                                    <DockPanel Margin="0,14,0,-10">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource DangerButton}" Click="Delete_Click"
+                                                VerticalAlignment="Top" Margin="0,0,0,10">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE74D;" Style="{StaticResource ButtonIcon}" />
                                                 <TextBlock Text="Delete" VerticalAlignment="Center" />
                                             </StackPanel>
                                         </Button>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button Style="{StaticResource SecondaryButton}" Click="ChangeValue_Click">
+                                        <WrapPanel>
+                                            <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" Click="ChangeValue_Click">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE70F;" Style="{StaticResource ButtonIcon}" />
                                                     <TextBlock Text="Change value…" VerticalAlignment="Center" />
                                                 </StackPanel>
                                             </Button>
-                                            <Button Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Click="Export_Click">
+                                            <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" Click="CopyOrRename_Click"
+                                                    ToolTip="A new variable with the same value and notes; optionally delete this one (rename)">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="&#xE898;" Style="{StaticResource ButtonIcon}" />
-                                                    <TextBlock Text="Export for a colleague…" VerticalAlignment="Center" />
+                                                    <TextBlock Text="&#xE8AC;" Style="{StaticResource ButtonIcon}" />
+                                                    <TextBlock Text="Copy or rename…" VerticalAlignment="Center" />
                                                 </StackPanel>
                                             </Button>
-                                        </StackPanel>
+                                            <Button Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" Click="Export_Click"
+                                                    ToolTip="Export for a colleague: an encrypted file they import with Envigma">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="&#xE898;" Style="{StaticResource ButtonIcon}" />
+                                                    <TextBlock Text="Export…" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+                                        </WrapPanel>
                                     </DockPanel>
                                 </StackPanel>
 

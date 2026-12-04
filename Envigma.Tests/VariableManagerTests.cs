@@ -173,6 +173,89 @@ public sealed class VariableManagerTests : IDisposable
     }
 
     [Fact]
+    public void A_copy_gets_the_value_and_notes_and_the_original_stays()
+    {
+        _manager.SetValue("APP_TOKEN", "secret", "Demo", "Rotate yearly");
+
+        _manager.CopyTo("APP_TOKEN", "APP_TOKEN_TEST2");
+
+        var catalog = Reload();
+        Assert.Equal("secret", _store.GetValue("APP_TOKEN"));
+        Assert.Equal("secret", _store.GetValue("APP_TOKEN_TEST2"));
+        Assert.Equal("Demo", catalog.Find("APP_TOKEN_TEST2")!.UsedIn);
+        Assert.Equal("Rotate yearly", catalog.Find("APP_TOKEN_TEST2")!.Notes);
+        Assert.NotNull(catalog.Find("APP_TOKEN_TEST2")!.Created);
+        Assert.Equal("Demo", catalog.Find("APP_TOKEN")!.UsedIn);
+    }
+
+    [Fact]
+    public void A_copy_that_deletes_the_original_is_a_rename()
+    {
+        _manager.SetValue("OLD_NAME", "secret", "Demo", "n");
+
+        _manager.CopyTo("OLD_NAME", "NEW_NAME", deleteSource: true);
+
+        var catalog = Reload();
+        Assert.Null(_store.GetValue("OLD_NAME"));
+        Assert.Null(catalog.Find("OLD_NAME"));
+        Assert.Equal("secret", _store.GetValue("NEW_NAME"));
+        Assert.Equal("Demo", catalog.Find("NEW_NAME")!.UsedIn);
+        Assert.Equal(["NEW_NAME"], _manager.Summaries().Select(s => s.Name));
+    }
+
+    [Fact]
+    public void A_variable_made_elsewhere_can_be_copied()
+    {
+        _store.SetValue("MADE_ELSEWHERE", "v");
+
+        _manager.CopyTo("MADE_ELSEWHERE", "COPY");
+
+        Assert.Equal("v", _store.GetValue("COPY"));
+        Assert.Equal("", Reload().Find("COPY")!.UsedIn);
+    }
+
+    [Fact]
+    public void Copying_onto_a_noted_name_keeps_its_own_notes()
+    {
+        _manager.SetValue("SOURCE", "v", "Source where", "Source notes");
+        _manager.SaveDetails("TARGET", "Target where", "");
+
+        _manager.CopyTo("SOURCE", "TARGET");
+
+        var target = Reload().Find("TARGET")!;
+        Assert.Equal("Target where", target.UsedIn);
+        Assert.Equal("Source notes", target.Notes);
+        Assert.Equal("v", _store.GetValue("TARGET"));
+    }
+
+    [Theory]
+    [InlineData("APP_TOKEN", "That's the current name.")]
+    [InlineData("app_token", "differ only in upper and lower case")]
+    [InlineData("OTHER", "OTHER exists already.")]
+    [InlineData("BAD NAME", "spaces")]
+    [InlineData("", "Enter a name.")]
+    public void A_copy_needs_a_new_free_name(string target, string reason)
+    {
+        _manager.SetValue("APP_TOKEN", "secret", "Demo", "");
+        _store.SetValue("OTHER", "other");
+
+        Assert.Contains(reason, _manager.CopyProblem("APP_TOKEN", target));
+        var error = Assert.Throws<InvalidOperationException>(() => _manager.CopyTo("APP_TOKEN", target, deleteSource: true));
+        Assert.Contains(reason, error.Message);
+        Assert.Equal("secret", _store.GetValue("APP_TOKEN"));
+        Assert.Equal("other", _store.GetValue("OTHER"));
+    }
+
+    [Fact]
+    public void A_vanished_original_cannot_be_copied()
+    {
+        var error = Assert.Throws<InvalidOperationException>(() => _manager.CopyTo("GONE", "NEW"));
+
+        Assert.Contains("doesn't exist", error.Message);
+        Assert.Null(_store.GetValue("NEW"));
+    }
+
+    [Fact]
     public void An_unreadable_catalog_is_kept_aside_not_lost()
     {
         Directory.CreateDirectory(_folder);

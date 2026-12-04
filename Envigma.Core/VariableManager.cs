@@ -114,6 +114,45 @@ public sealed class VariableManager(IVariableStore store, VariableCatalog catalo
             Catalog.Save();
     }
 
+    /// <summary>
+    /// Returns why <paramref name="source"/> can't be copied to <paramref name="target"/>, or null when it can.
+    /// </summary>
+    public string? CopyProblem(string source, string target)
+    {
+        if (VariableName.Problem(target) is { } problem)
+            return problem;
+        if (string.Equals(source, target, StringComparison.Ordinal))
+            return "That's the current name.";
+        if (string.Equals(source, target, StringComparison.OrdinalIgnoreCase))
+            return "Windows treats names that differ only in upper and lower case as the same variable.";
+        if (Store.GetValue(target) is not null)
+            return $"{target} exists already.";
+        return null;
+    }
+
+    /// <summary>
+    /// Copies a variable's value, "used in" and notes to a new name. With <paramref name="deleteSource"/> the
+    /// original goes afterwards: a rename. The new variable is written first, so a failure never loses the value.
+    /// Notes the new name already had (noted but not set) are kept; the copied ones only fill gaps.
+    /// </summary>
+    public void CopyTo(string source, string target, bool deleteSource = false)
+    {
+        if (CopyProblem(source, target) is { } problem)
+            throw new InvalidOperationException(problem);
+        var value = Store.GetValue(source) ?? throw new InvalidOperationException($"{source} doesn't exist any more.");
+
+        var from = Catalog.Find(source);
+        var existing = Catalog.Find(target);
+        SetValue(
+            target,
+            value,
+            string.IsNullOrWhiteSpace(existing?.UsedIn) ? from?.UsedIn ?? "" : null,
+            string.IsNullOrWhiteSpace(existing?.Notes) ? from?.Notes ?? "" : null);
+
+        if (deleteSource)
+            Delete(source);
+    }
+
     public ExportContent Export(IEnumerable<string> names)
     {
         var variables = names.Select(name =>
