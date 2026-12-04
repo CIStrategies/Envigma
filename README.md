@@ -120,11 +120,24 @@ Everything comes from .NET itself (`Rfc2898DeriveBytes.Pbkdf2`, `AesGcm`); there
 
 ## Build and publish
 
+Building needs the .NET 10 SDK. Running the published exe needs nothing.
+
+The publish profile is part of the repository
+(`Envigma.Wpf/Properties/PublishProfiles/FolderProfile.pubxml`), with the same settings as IISDeploy's: Release,
+win-x64, **self-contained**, **single file**. The single-file details (native WPF libraries inside the exe,
+compression, symbols embedded) are in `Envigma.Wpf.csproj`, so they apply to every publish.
+
+**Visual Studio:** right-click *Envigma.Wpf* → *Publish…* → *FolderProfile* → *Publish*.
+
+**Command line:**
+
 ```powershell
 dotnet test
 dotnet publish Envigma.Wpf -p:PublishProfile=FolderProfile
 ```
 
-The publish profile makes one self-contained `Envigma.exe` (about 70 MB) in
-`Envigma.Wpf\bin\Release\net10.0-windows10.0.19041.0\publish\win-x64\`. A colleague needs only that file,
-with no .NET installed. Windows 10 1809 or later; hiding the window from screen capture needs Windows 10 2004.
+Either way you get one file, `Envigma.exe` (about 70 MB), in
+`Envigma.Wpf\bin\Release\net10.0-windows10.0.19041.0\publish\win-x64\`. It carries its own .NET runtime: copy it
+anywhere and run it on a machine without .NET installed. Windows 10 1809 or later; hiding the window from screen
+capture needs Windows 10 2004. On its first start the exe unpacks WPF's five native libraries to
+`%TEMP%\.net\Envigma`; that takes a moment once.
